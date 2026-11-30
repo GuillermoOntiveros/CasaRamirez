@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Políticas de seguridad – Casa Ramírez</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#23211d;--mut:#6b665c;--line:#e0dacd;--pri:#b4451f;--pri2:#8f3516;--ok:#2f7d4f;--warn:#b7791f;--bad:#b3261e;--side:#2b2622;--r:10px}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1a17;--card:#27231f;--ink:#f1ece2;--mut:#a39c8e;--line:#3a352f;--pri:#e06a3f;--pri2:#f08a63;--side:#14110f}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--side);color:#f1ece2;padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+aside h1{font-size:1.15rem;margin:0 0 2px}aside small{color:#a39c8e}
+nav{margin-top:18px;display:flex;flex-direction:column;gap:4px}
+nav a{color:#e6dfd2;text-decoration:none;padding:10px 12px;border-radius:8px}
+nav a:hover,nav a.on{background:var(--pri);color:#fff}
+.user{margin-top:22px;font-size:.85rem;color:#a39c8e;border-top:1px solid #443d36;padding-top:12px}
+main{padding:24px;min-width:0}
+.vista{display:none}.vista:target{display:block}
+main:not(:has(.vista:target)) #venta{display:block}
+h2{margin:0 0 4px}.sub{color:var(--mut);margin:0 0 18px;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px}
+.card h3{margin:0 0 12px;font-size:1rem}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:2fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.kpi b{display:block;font-size:1.6rem}.kpi span{color:var(--mut);font-size:.85rem}
+label{display:block;font-size:.85rem;color:var(--mut);margin:0 0 10px}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;margin-top:4px}
+input:focus,select:focus,.btn:focus,a:focus-visible{outline:3px solid var(--pri);outline-offset:1px}
+.btn{display:inline-block;border:0;border-radius:8px;padding:10px 16px;background:var(--pri);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--pri2)}.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.big{width:100%;font-size:1.1rem;padding:14px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:.8rem;text-transform:uppercase}
+td.n,th.n{text-align:right}
+.tag{padding:2px 9px;border-radius:99px;font-size:.78rem;font-weight:600;background:var(--line)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.total{font-size:2rem;font-weight:700;text-align:right;margin:6px 0 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.note{font-size:.82rem;color:var(--mut)}
+@media(max-width:860px){
+body{grid-template-columns:1fr}
+aside{position:static;height:auto}
+nav{flex-direction:row;flex-wrap:wrap}
+.g2,.g3,.g4{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}main{padding:14px}}
+details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;padding:4px 0}
+summary:hover{color:var(--pri)}
+details p{margin:6px 0 4px;color:var(--mut)}
+ol,ul{margin:0 0 12px;padding-left:20px}
+body.solo{display:block}
+body.solo main{max-width:960px;margin:0 auto}
+
+</style>
+</head>
+<body class="solo">
+<main>
+<p><a href="index.html">← Volver al sistema</a></p>
+
+<section>
+  <h2>Políticas de seguridad</h2>
+  <p class="sub">15 políticas (SEG-01 a SEG-15) para proteger la caja, el stock, los fiados y los datos de clientes, sin exigir conocimientos técnicos.</p>
+
+  <div class="card tw">
+    <h3>Permisos por rol (SEG-01)</h3>
+    <table>
+      <tr><th>Función</th><th>Mostrador</th><th>Administración</th><th>Dueño</th></tr>
+      <tr><td>Registrar venta, cobrar, fiado, consultar stock, cobrar deuda</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+      <tr><td>Ver costos y ganancia</td><td class="bad">No</td><td class="warn">Solo costos</td><td>Sí</td></tr>
+      <tr><td>Productos, precios, compras, clientes</td><td class="bad">No</td><td>Sí</td><td>Sí</td></tr>
+      <tr><td>Anular venta</td><td class="bad">No</td><td class="warn">Con autorización</td><td>Sí</td></tr>
+      <tr><td>Reportes</td><td class="bad">No</td><td class="warn">Ventas y stock</td><td>Todos</td></tr>
+      <tr><td>Administrar usuarios</td><td class="bad">No</td><td class="bad">No</td><td>Sí</td></tr>
+    </table>
+    <p class="note">Los permisos se verifican en el servidor en cada pantalla y acción, no solo ocultando botones.</p>
+  </div>
+
+  <div class="card pol">
+    <h3>Las 15 políticas</h3>
+    <details open><summary><b>SEG-01</b> Roles y mínimo privilegio</summary><p>Tres roles (DUENO, ADMINISTRACION, MOSTRADOR). Cada venta queda con su usuario. Un solo dueño administra usuarios; al salir un empleado se desactiva el mismo día, nunca se borra.</p></details>
+    <details><summary><b>SEG-02</b> Contraseñas</summary><p>Una cuenta por persona, sin compartir. Mínimo 10 caracteres (se aceptan frases largas). Se guardan con hash bcrypt/Argon2. Contraseña inicial temporal que se cambia al primer ingreso. Recuperación solo por el dueño. Segundo factor recomendado para dueño y administración.</p></details>
+    <details><summary><b>SEG-03</b> Sesiones y bloqueo</summary><p>Cierre automático tras 10 min sin uso en mostrador y 30 en administración y dueño. 5 intentos fallidos bloquean el usuario 15 minutos y se avisa al dueño. La venta en curso se guarda y se retoma.</p></details>
+    <details><summary><b>SEG-04</b> Autorización de acciones sensibles</summary><p>Requieren clave de Marcela o don Raúl: vender sin stock, superar el límite de crédito, anular una venta o cambiar un precio, y actualizar precios en forma masiva (con vista previa). Se registra quién autorizó y por qué. El mostrador nunca se autoriza a sí mismo.</p></details>
+    <details><summary><b>SEG-05</b> Registro de actividad</summary><p>Se registran inicios de sesión, anulaciones, cambios de precio, autorizaciones, altas y bajas de usuarios, cobros y cambios de límite. Con fecha, usuario, acción y valores anterior y nuevo. No se edita ni se borra. Resumen semanal para el dueño; conservación de 2 años.</p></details>
+    <details><summary><b>SEG-06</b> Integridad de ventas, stock y fiados</summary><p>Cada venta se guarda completa o no se guarda (transacción). Baja lógica en productos, clientes y usuarios; las ventas se anulan, no se borran. Pagos + fiado deben igualar el total. El saldo sale de movimiento_credito y el precio y costo quedan en detalle_venta.</p></details>
+    <details><summary><b>SEG-07</b> Datos personales (Ley 25.326)</summary><p>Solo nombre, teléfono y CUIT, y solo de quien compra a fiado o pide factura. Uso acotado, aviso y consentimiento al dar de alta, derechos de acceso, corrección y baja. El mostrador ve nombre, saldo y límite; teléfono y CUIT, solo administración y dueño. WhatsApp (etapa 2) nunca informa saldos.</p></details>
+    <details><summary><b>SEG-08</b> Medios de pago</summary><p>El sistema no guarda ni pide datos de tarjeta: solo registra monto y medio. En transferencias se guarda monto y fecha, y se verifica el comprobante antes de entregar. Ningún pago sin venta asociada.</p></details>
+    <details><summary><b>SEG-09</b> Facturación electrónica ARCA</summary><p>El certificado lo custodia el dueño, fuera del código y de la carpeta web. Se renueva con 30 días de anticipación. Una factura con CAE no se modifica: se corrige con nota de crédito. Las claves personales de don Raúl en ARCA no se cargan en el sistema.</p></details>
+    <details><summary><b>SEG-10</b> Seguridad de la aplicación y la red</summary><p>HTTPS obligatorio. Validación en el servidor y consultas con parámetros (contra inyección SQL). MySQL cerrada a internet y con un usuario de permisos mínimos. Actualizaciones al menos una vez por mes. Wi-fi del mostrador con clave propia y equipos autorizados con antivirus. Claves fuera del código.</p></details>
+    <details><summary><b>SEG-11</b> Operación con wi-fi inestable</summary><p>La venta nunca se frena: la factura queda PENDIENTE y se envía sola, en orden y sin duplicar números. Se muestra cuántas hay pendientes y desde cuándo. Si cae el servidor, se usa un talonario numerado de contingencia con carga diferida.</p></details>
+    <details><summary><b>SEG-12</b> Respaldo y recuperación</summary><p>Copia diaria automática, 3 copias en 2 lugares, una fuera del local. Cifradas. Retención de 7 diarias, 4 semanales y 12 mensuales. Prueba de restauración cada 3 meses. Se puede perder como máximo 1 día de datos y volver a operar en menos de 4 horas.</p></details>
+    <details><summary><b>SEG-13</b> Seguridad física</summary><p>PC y lector fijos y a la vista, monitor sin mirar al público. Equipos guardados al cierre. Si se pierde una tablet o celular, el dueño desactiva el usuario. Router y copia local bajo llave. Dos juegos de llaves. Documentos con datos personales bajo llave y destruidos al descartarlos.</p></details>
+    <details><summary><b>SEG-14</b> Respuesta a incidentes</summary><p>Seis pasos: avisar, contener, anotar, recuperar, comunicar y aprender. Quien lo detecta avisa a don Raúl o Marcela y no intenta arreglarlo solo. Si se expusieron datos, se avisa a los clientes; si se comprometió el certificado, se revoca.</p></details>
+    <details><summary><b>SEG-15</b> Capacitación y revisión</summary><p>Capacitación de 30 minutos antes de recibir el usuario, con constancia firmada y repetición anual. Se explican las estafas comunes (transferencias falsas, pedido de códigos). Las políticas se revisan cada 6 meses.</p></details>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Respaldo (SEG-12)</h3>
+      <div class="tw"><table>
+        <tr><th>Última copia</th><td>Diaria, automática</td></tr>
+        <tr><th>Última prueba de restauración</th><td><input type="date" name="fecha_prueba_restauracion"></td></tr>
+        <tr><th>Resultado</th><td><select><option>Sin registrar</option><option>Correcta</option><option>Fallida</option></select></td></tr>
+      </table></div>
+      <p class="note">Una copia que no se probó no se considera válida.</p>
+    </div>
+    <div class="card">
+      <h3>Incidentes (SEG-14)</h3>
+      <ol>
+        <li>Avisar a don Raúl o Marcela</li><li>Contener (bloquear usuario o equipo)</li><li>Anotar qué, cuándo y quién</li>
+        <li>Recuperar desde la última copia</li><li>Comunicar si hubo datos expuestos</li><li>Aprender y corregir la política</li>
+      </ol>
+      <label>Responsable de seguridad<input name="responsable"></label>
+      <label>Suplente<input name="suplente"></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Decisiones pendientes del dueño</h3>
+    <ul>
+      <li>Límite de fiado habitual y quién autoriza un exceso.</li>
+      <li>Si se permite vender con stock en cero y quién lo autoriza.</li>
+      <li>Quiénes pueden anular una venta o cambiar un precio (se propone solo Marcela y don Raúl).</li>
+      <li>Quién tiene el certificado ARCA y dónde se guarda.</li>
+      <li>Responsable de seguridad y su suplente.</li>
+      <li>Almacenamiento externo para las copias y su presupuesto.</li>
+    </ul>
+  </div>
+</section>
+
+
+<p class="note">Casa Ramírez · Informe de políticas de seguridad (SEG-01 a SEG-15) · Basado en el Informe de análisis y diseño del TP N° 4.</p>
+</main>
+</body>
+</html>
